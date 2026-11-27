@@ -95,6 +95,26 @@
       font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
+      overflow: hidden;
+    }
+
+    /* Subtle custom scrollbar */
+    #msgs::-webkit-scrollbar,
+    .drawer-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    #msgs::-webkit-scrollbar-track,
+    .drawer-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #msgs::-webkit-scrollbar-thumb,
+    .drawer-list::-webkit-scrollbar-thumb {
+      background: var(--ln);
+      border-radius: 99px;
+    }
+    #msgs::-webkit-scrollbar-thumb:hover,
+    .drawer-list::-webkit-scrollbar-thumb:hover {
+      background: var(--mu);
     }
 
     #app {
@@ -507,6 +527,210 @@
       0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
       40% { transform: translateY(-4px); opacity: 1; }
     }
+
+    /* History Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 21, 24, 0.42);
+      backdrop-filter: blur(2px);
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: min(320px, 86vw);
+      background: var(--card);
+      border-left: 1px solid var(--ln);
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.14);
+      z-index: 21;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-hdr {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--ln);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drawer-hdr b {
+      font-size: 16px;
+      color: var(--pt);
+    }
+
+    .drawer-new {
+      margin: 12px 14px 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--pt);
+      background: var(--gr);
+      color: var(--gr-tx);
+      font: 600 14px inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .drawer-new:hover {
+      opacity: 0.9;
+    }
+
+    .drawer-new svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-empty {
+      text-align: center;
+      color: var(--mu);
+      font-size: 13.5px;
+      padding: 28px 14px;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+      text-align: right;
+    }
+
+    .chat-item:hover {
+      border-color: var(--ln);
+    }
+
+    .chat-item.active {
+      border-color: var(--pt);
+      background: var(--gr);
+    }
+
+    .chat-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-item-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--tx);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-item-meta {
+      display: block;
+      font-size: 11.5px;
+      color: var(--mu);
+      margin-top: 2px;
+    }
+
+    .chat-del {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--mu);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+    }
+
+    .chat-del:hover {
+      background: var(--wr);
+      color: var(--wr-bd);
+    }
+
+    .chat-del svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    .copy-btn {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 2px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font: inherit;
+    }
+
+    .copy-btn:hover {
+      background: rgba(11, 100, 119, 0.1);
+      opacity: 1;
+    }
+
+    .copy-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
   </style>
 </head>
 <body>
@@ -523,11 +747,14 @@
           </div>
         </div>
         <div class="hdr-actions">
+          <button class="icon-btn" id="histBtn" type="button" title="المحادثات السابقة" aria-label="المحادثات السابقة">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          </button>
           <button class="icon-btn" id="themeBtn" type="button" title="تغيير المظهر" aria-label="تغيير المظهر">
             <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
           <button class="icon-btn" id="resetBtn" type="button" title="محادثة جديدة" aria-label="محادثة جديدة">
-            <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
         </div>
       </div>
@@ -550,16 +777,23 @@
     </div>
   </div>
 
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="المحادثات السابقة">
+    <div class="drawer-hdr">
+      <b>المحادثات السابقة</b>
+      <button class="icon-btn" id="closeDrawerBtn" type="button" title="إغلاق" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <button class="drawer-new" id="drawerNewBtn" type="button">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span>بدء محادثة جديدة</span>
+    </button>
+    <div class="drawer-list" id="drawerList"></div>
+  </aside>
+
   <script>
-    /* =====================================================================
-       FOR THE SUPERVISOR — edit only this block.
-       1) DANGER_LIST: danger signs reviewed by the supervisor (used in the AI prompt).
-       2) LIMITS: dangerous sugar and blood pressure readings. LEFT EMPTY ON PURPOSE:
-          put the thresholds the supervisor approves, e.g. "..." (Arabic text).
-       3) CONTENT: the reviewed educational content (paste text here).
-       4) DANGER_PATTERNS: words that trigger the instant emergency message
-          (applied on text with normalized letters: أ إ آ→ا, ى→ي, ة→ه).
-       ===================================================================== */
+
     const DANGER_LIST = 'ألم في الصدر، ضيق نفس، ضعف أو تنميل مفاجئ في ناحية من الجسم، لخبطة أو إغماء، جرح في القدم معاه صديد أو اسوداد';
     const LIMITS = '';
     const CONTENT = '';
@@ -581,7 +815,7 @@
       (CONTENT ? '--- المحتوى المراجَع ---\n' + CONTENT + '\n--- نهاية المحتوى ---\n' : '') +
       'ممنوع تماماً: تشخيص أي مرض، تحديد أو تغيير أي جرعة دواء أو إنسولين أو النصيحة بوقف أي دواء، اقتراح أعشاب أو علاجات بديلة بدل العلاج، طلب اسم المريض أو رقمه القومي أو أي بيانات شخصية.\n' +
       'علامات الخطر: ' + DANGER_LIST + '.' + (LIMITS ? ' حدود القراءات الخطرة: ' + LIMITS + '.' : '') + ' لو ظهرت أي واحدة منها ابدأ الرد بـ «⚠️ مهم جداً» وانصح بالتوجه للطوارئ فوراً أو الاتصال بالإسعاف 123 من غير نصائح تانية.\n' +
-      'في آخر كل رد متعلق بالعلاج اكتب بالظبط: «المعلومات دي للتوعية، وأي تغيير في العلاج يكون مع الدكتور».';
+      'في آخر كل رد متعلق بالعلاج أو الدواء فقط اكتب في سطر مستقل بالظبط: «المعلومات دي للتوعية، وأي تغيير في العلاج يكون مع الدكتور».';
 
     const GREET =
       'أهلاً بيك 👋\nأنا «اسأل الممرضة»، مساعد للتوعية الصحية من إعداد طلاب تمريض صحة المجتمع - جامعة بنها، تحت إشراف هيئة التدريس.\nأنا للتوعية بس ومش بديل عن الدكتور.\nاسألني عن الأكل، الملح والسكر، المشي، قياس الضغط والسكر، العناية بالقدم، أو المتابعة.';
@@ -611,7 +845,126 @@
 
     const $ = s => document.querySelector(s);
     const msgs = $('#msgs'), q = $('#q'), go = $('#go'), chips = $('#chips');
-    let hist = [], busy = false, sample = null;
+    const drawer = $('#drawer'), backdrop = $('#backdrop'), drawerList = $('#drawerList');
+    const STORAGE_KEY = 'ask_nurse_chats_v1';
+    const THEME_KEY = 'ask_nurse_theme_v1';
+    let chats = [], activeId = null, hist = [], busy = false, sample = null;
+
+    function loadChats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        chats = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(chats)) chats = [];
+      } catch {
+        chats = [];
+      }
+    }
+
+    function saveChats() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(chats.slice(0, 30)));
+      } catch {}
+    }
+
+    function formatTime(ts) {
+      try {
+        return new Date(ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      } catch {
+        return '';
+      }
+    }
+
+    function formatDate(ts) {
+      try {
+        const d = new Date(ts);
+        const now = new Date();
+        const sameDay = d.toDateString() === now.toDateString();
+        return sameDay
+          ? 'اليوم · ' + formatTime(ts)
+          : d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) + ' · ' + formatTime(ts);
+      } catch {
+        return '';
+      }
+    }
+
+    function getActiveChat() {
+      return chats.find(c => c.id === activeId) || null;
+    }
+
+    function upsertActiveChat(firstUserText) {
+      let chat = getActiveChat();
+      if (!chat) {
+        chat = {
+          id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          title: (firstUserText || 'محادثة جديدة').slice(0, 42),
+          updatedAt: Date.now(),
+          messages: []
+        };
+        chats.unshift(chat);
+        activeId = chat.id;
+      } else {
+        chat.updatedAt = Date.now();
+        chats = [chat, ...chats.filter(c => c.id !== chat.id)];
+      }
+      chat.messages = hist.slice();
+      saveChats();
+      renderDrawer();
+    }
+
+    function renderDrawer() {
+      drawerList.innerHTML = '';
+      if (!chats.length) {
+        drawerList.innerHTML = '<div class="drawer-empty">مفيش محادثات محفوظة لسه.<br>ابدأ بسؤال وهيتحفظ هنا تلقائياً.</div>';
+        return;
+      }
+      chats.forEach(c => {
+        const item = document.createElement('div');
+        item.className = 'chat-item' + (c.id === activeId ? ' active' : '');
+        item.onclick = () => {
+          if (busy) return;
+          openChat(c.id);
+          toggleDrawer(false);
+        };
+
+        const info = document.createElement('div');
+        info.className = 'chat-item-info';
+        const title = document.createElement('span');
+        title.className = 'chat-item-title';
+        title.textContent = c.title || 'محادثة';
+        const meta = document.createElement('span');
+        meta.className = 'chat-item-meta';
+        const count = (c.messages || []).filter(m => m.role === 'user').length;
+        meta.textContent = formatDate(c.updatedAt) + ' · ' + count + ' ' + (count === 1 ? 'سؤال' : 'أسئلة');
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'chat-del';
+        del.title = 'حذف المحادثة';
+        del.setAttribute('aria-label', 'حذف المحادثة');
+        del.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+        del.onclick = e => {
+          e.stopPropagation();
+          chats = chats.filter(x => x.id !== c.id);
+          saveChats();
+          if (activeId === c.id) {
+            startNewChat();
+          } else {
+            renderDrawer();
+          }
+        };
+
+        item.appendChild(info);
+        item.appendChild(del);
+        drawerList.appendChild(item);
+      });
+    }
+
+    function toggleDrawer(open) {
+      drawer.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+    }
 
     const norm = t => t.replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
     const danger = t => {
@@ -619,7 +972,7 @@
       return DANGER_PATTERNS.some(r => r.test(n));
     };
 
-    function add(cls, text, isEmergency = false) {
+    function add(cls, text, isEmergency = false, ts = Date.now()) {
       const row = document.createElement('div');
       row.className = 'msg-row' + (cls.includes('usr') ? ' usr-row' : '');
 
@@ -632,22 +985,75 @@
 
       const d = document.createElement('div');
       d.className = 'm ' + cls;
-      d.textContent = text;
+
+      const body = document.createElement('div');
+      body.className = 'msg-body';
+      body.textContent = text;
+      d.appendChild(body);
 
       if (isEmergency) {
-        const br = document.createElement('br');
         const link = document.createElement('a');
         link.className = 'dg-link';
         link.href = 'tel:123';
         link.innerHTML = '<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>اتصل بالإسعاف 123</span>';
-        d.appendChild(br);
         d.appendChild(link);
+      }
+
+      if (text) {
+        const meta = document.createElement('div');
+        meta.className = 'msg-meta';
+        const timeSpan = document.createElement('span');
+        timeSpan.textContent = formatTime(ts);
+        meta.appendChild(timeSpan);
+
+        if (!cls.includes('usr')) {
+          const copy = document.createElement('button');
+          copy.type = 'button';
+          copy.className = 'copy-btn';
+          copy.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>نسخ</span>';
+          copy.onclick = () => {
+            navigator.clipboard?.writeText(body.textContent).then(() => {
+              copy.querySelector('span').textContent = 'تم النسخ';
+              setTimeout(() => { copy.querySelector('span').textContent = 'نسخ'; }, 1500);
+            });
+          };
+          meta.appendChild(copy);
+        }
+        d.appendChild(meta);
       }
 
       row.appendChild(d);
       msgs.appendChild(row);
       msgs.scrollTop = msgs.scrollHeight;
       return d;
+    }
+
+    function setBotMessage(bubble, text) {
+      bubble.innerHTML = '';
+      const body = document.createElement('div');
+      body.className = 'msg-body';
+      body.textContent = text;
+      bubble.appendChild(body);
+
+      const meta = document.createElement('div');
+      meta.className = 'msg-meta';
+      const timeSpan = document.createElement('span');
+      timeSpan.textContent = formatTime(Date.now());
+      meta.appendChild(timeSpan);
+
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'copy-btn';
+      copy.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>نسخ</span>';
+      copy.onclick = () => {
+        navigator.clipboard?.writeText(body.textContent).then(() => {
+          copy.querySelector('span').textContent = 'تم النسخ';
+          setTimeout(() => { copy.querySelector('span').textContent = 'نسخ'; }, 1500);
+        });
+      };
+      meta.appendChild(copy);
+      bubble.appendChild(meta);
+      msgs.scrollTop = msgs.scrollHeight;
     }
 
     async function getSample() {
@@ -700,14 +1106,15 @@
 
       if (danger(t)) {
         add('bot dg', DANGER_REPLY, true);
-        hist.push({ role: 'user', content: t }, { role: 'assistant', content: DANGER_REPLY });
+        hist.push({ role: 'user', content: t, ts: Date.now() }, { role: 'assistant', content: DANGER_REPLY, ts: Date.now(), emergency: true });
+        upsertActiveChat(t);
         busy = false;
         go.disabled = false;
         return;
       }
 
-      hist.push({ role: 'user', content: t });
-      let h = hist.slice(-12);
+      hist.push({ role: 'user', content: t, ts: Date.now() });
+      let h = hist.slice(-12).map(m => ({ role: m.role, content: m.content }));
       while (h.length && h[0].role !== 'user') h.shift();
 
       const b = add('bot', '');
@@ -739,8 +1146,7 @@
               cache: false,
               modelTier: 'quick',
               onText: ({ text }) => {
-                b.textContent = text;
-                msgs.scrollTop = msgs.scrollHeight;
+                setBotMessage(b, text);
               }
             });
             replyText = r.text;
@@ -749,28 +1155,58 @@
           }
         }
 
-        b.textContent = replyText;
-        msgs.scrollTop = msgs.scrollHeight;
-        hist.push({ role: 'assistant', content: replyText });
+        setBotMessage(b, replyText);
+        hist.push({ role: 'assistant', content: replyText, ts: Date.now() });
+        upsertActiveChat(t);
       } catch (e) {
         hist.pop();
-        b.textContent =
+        const errText =
           e && e.code === 'rate_limited'
             ? 'الخدمة مشغولة دلوقتي، جرب كمان شوية.'
             : e && e.code === 'not_granted'
               ? 'محتاج توافق على تشغيل المساعد عشان أقدر أرد عليك.'
               : 'معلش، مش قادر أرد دلوقتي. جرب تاني، ولو سؤالك مهم اسأل الدكتور أو الممرضة في الوحدة.';
+        setBotMessage(b, errText);
         b.classList.add('dg');
       }
       busy = false;
       go.disabled = false;
     }
 
-    function initChat() {
+    function openChat(id) {
+      const chat = chats.find(c => c.id === id);
+      if (!chat) return startNewChat();
+      activeId = chat.id;
+      hist = (chat.messages || []).slice();
       msgs.innerHTML = '';
+      add('bot', GREET, false, chat.updatedAt || Date.now());
+      hist.forEach(m => {
+        if (m.role === 'user') {
+          add('usr', m.content, false, m.ts || chat.updatedAt);
+        } else {
+          add(m.emergency ? 'bot dg' : 'bot', m.content, !!m.emergency, m.ts || chat.updatedAt);
+        }
+      });
+      chips.hidden = hist.length > 0;
+      renderDrawer();
+    }
+
+    function startNewChat() {
+      activeId = null;
       hist = [];
+      msgs.innerHTML = '';
       chips.hidden = false;
       add('bot', GREET);
+      renderDrawer();
+    }
+
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      root.dataset.theme = theme;
+      try { localStorage.setItem(THEME_KEY, theme); } catch {}
+      $('#themeBtn').innerHTML = theme === 'dark'
+        ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
     }
 
     CHIPS.forEach(c => {
@@ -794,15 +1230,38 @@
     });
 
     $('#resetBtn').onclick = () => {
-      if (!busy) initChat();
+      if (!busy) startNewChat();
     };
+
+    $('#histBtn').onclick = () => toggleDrawer(true);
+    $('#closeDrawerBtn').onclick = () => toggleDrawer(false);
+    backdrop.onclick = () => toggleDrawer(false);
+    $('#drawerNewBtn').onclick = () => {
+      if (!busy) {
+        startNewChat();
+        toggleDrawer(false);
+      }
+    };
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') toggleDrawer(false);
+    });
 
     $('#themeBtn').onclick = () => {
-      const root = document.documentElement;
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
     };
 
-    initChat();
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
+    } catch {}
+
+    loadChats();
+    if (chats.length) {
+      openChat(chats[0].id);
+    } else {
+      startNewChat();
+    }
   </script>
 </body>
 </html>
