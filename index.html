@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>اسأل الممرضة — تثقيف صحي لمرضى السكر والضغط | جامعة بنها</title>
+  <meta name="description" content="مساعد توعية وتثقيف صحي لمرضى السكر والضغط البالغين في مصر، من إعداد طلاب تمريض صحة المجتمع - جامعة بنها تحت إشراف هيئة التدريس.">
+  <meta name="keywords" content="اسأل الممرضة, تثقيف صحي, مرضى السكر, ضغط الدم, تمريض صحة المجتمع, جامعة بنها, التوعية الصحية">
+  <meta name="author" content="طلاب تمريض صحة المجتمع - جامعة بنها">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b6477">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="اسأل الممرضة">
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Open Graph (WhatsApp, Facebook, Telegram, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="اسأل الممرضة">
+  <meta property="og:title" content="اسأل الممرضة — تثقيف صحي لمرضى السكر والضغط">
+  <meta property="og:description" content="مساعد توعية وتثقيف صحي لمرضى السكر والضغط البالغين في مصر، من إعداد طلاب تمريض صحة المجتمع - جامعة بنها تحت إشراف هيئة التدريس.">
+  <meta property="og:image" content="og-image.jpg">
+  <meta property="og:image:secure_url" content="og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="شعار اسأل الممرضة للتوعية الصحية لمرضى السكر والضغط - جامعة بنها">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="اسأل الممرضة — تثقيف صحي لمرضى السكر والضغط">
+  <meta name="twitter:description" content="مساعد توعية وتثقيف صحي لمرضى السكر والضغط البالغين في مصر، من إعداد طلاب تمريض صحة المجتمع - جامعة بنها.">
+  <meta name="twitter:image" content="og-image.jpg">
+  <meta name="twitter:image:alt" content="شعار اسأل الممرضة للتوعية الصحية">
+
+  <style>
+    :root {
+      --bg: #f8fbfb;
+      --card: #ffffff;
+      --tx: #12303a;
+      --mu: #5e737a;
+      --pt: #0b6477;
+      --pt-hover: #095262;
+      --gr: #e3f4ea;
+      --gr-tx: #13573b;
+      --ln: #d6e3e6;
+      --bot: #ffffff;
+      --usr: #0b6477;
+      --wr: #fdecea;
+      --wr-bd: #d32f2f;
+      --wr-tx: #8c1d18;
+      --sh: 0 2px 10px rgba(11, 100, 119, 0.07);
+      box-sizing: border-box;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c1518;
+      --card: #132024;
+      --tx: #e6f0f2;
+      --mu: #94a8ae;
+      --pt: #4fb3c8;
+      --pt-hover: #67c3d6;
+      --gr: #152e23;
+      --gr-tx: #8ed9b3;
+      --ln: #24363b;
+      --bot: #16252a;
+      --usr: #0b6477;
+      --wr: #351817;
+      --wr-bd: #ef5350;
+      --wr-tx: #ffcdd2;
+      --sh: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+
+    html {
+      height: 100%;
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--tx);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    #app {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    header {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--ln);
+      box-shadow: var(--sh);
+      z-index: 2;
+    }
+
+    .hdr-inner {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      padding: 4px;
+      border: 1px solid var(--ln);
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text b {
+      display: block;
+      color: var(--pt);
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .brand-text small {
+      display: block;
+      color: var(--mu);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hdr-actions {
+      display: flex;
+      gap: 6px;
+      flex: none;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--ln);
+      background: var(--bg);
+      color: var(--mu);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      color: var(--pt);
+      border-color: var(--pt);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #msgs {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px max(14px, calc(50% - 340px)) 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .msg-row.usr-row {
+      justify-content: flex-end;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--gr);
+      border: 1px solid var(--ln);
+      padding: 3px;
+      flex: none;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .m {
+      max-width: 84%;
+      padding: 11px 15px;
+      border-radius: 18px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 15.5px;
+    }
+
+    .bot {
+      background: var(--bot);
+      border: 1px solid var(--ln);
+      border-top-right-radius: 4px;
+      box-shadow: var(--sh);
+    }
+
+    .usr {
+      background: var(--usr);
+      color: #fff;
+      border-top-left-radius: 4px;
+    }
+
+    .dg {
+      background: var(--wr);
+      color: var(--wr-tx);
+      border: 1.5px solid var(--wr-bd);
+      font-weight: 600;
+    }
+
+    .dg-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--wr-bd);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .dg-link svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    #chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      padding: 6px max(14px, calc(50% - 420px)) 10px;
+    }
+
+    #chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    #chips[hidden] {
+      display: none;
+    }
+
+    #chips button {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--ln);
+      background: var(--card);
+      color: var(--pt);
+      border-radius: 22px;
+      padding: 7px 14px;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+      box-shadow: var(--sh);
+    }
+
+    #chips button:hover {
+      background: var(--gr);
+      border-color: var(--pt);
+    }
+
+    #chips button:active {
+      transform: scale(0.98);
+    }
+
+    #chips button svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+
+    .composer {
+      width: 100%;
+      background: var(--card);
+      border-top: 1px solid var(--ln);
+      padding: 10px max(12px, calc(50% - 360px)) 6px;
+    }
+
+    .bar {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    textarea {
+      flex: 1;
+      min-width: 0;
+      resize: none;
+      min-height: 46px;
+      max-height: 120px;
+      padding: 11px 14px;
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      font: inherit;
+      background: var(--bg);
+      color: var(--tx);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus {
+      border-color: var(--pt);
+    }
+
+    #go {
+      width: 46px;
+      height: 46px;
+      flex: none;
+      background: var(--pt);
+      color: #fff;
+      border: 0;
+      border-radius: 14px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s, opacity 0.15s;
+    }
+
+    #go:hover:not(:disabled) {
+      background: var(--pt-hover);
+    }
+
+    #go:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #go svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transform: scaleX(-1);
+    }
+
+    .ft {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--mu);
+      text-align: center;
+      padding: 6px 4px max(6px, env(safe-area-inset-bottom, 6px));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .ft svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      flex: none;
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 10px 12px;
+      }
+      .logo-wrap {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+      }
+      .brand-text b {
+        font-size: 16.5px;
+      }
+      .brand-text small {
+        font-size: 11px;
+        white-space: normal;
+        line-height: 1.3;
+      }
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+      }
+      #chips button {
+        font-size: 12.5px;
+        padding: 6px 11px;
+      }
+      .m {
+        max-width: 88%;
+        font-size: 15px;
+      }
+      .ft {
+        font-size: 10.5px;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="hdr-inner">
+        <div class="brand">
+          <div class="logo-wrap">
+            <img src="logo.png" alt="شعار اسأل الممرضة" width="40" height="40">
+          </div>
+          <div class="brand-text">
+            <b>اسأل الممرضة</b>
+            <small>تثقيف صحي لمرضى السكر والضغط · جامعة بنها</small>
+          </div>
+        </div>
+        <div class="hdr-actions">
+          <button class="icon-btn" id="themeBtn" type="button" title="تغيير المظهر" aria-label="تغيير المظهر">
+            <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="icon-btn" id="resetBtn" type="button" title="محادثة جديدة" aria-label="محادثة جديدة">
+            <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="msgs" aria-live="polite"></div>
+    <div id="chips" aria-label="أسئلة مقترحة"></div>
+
+    <div class="composer">
+      <div class="bar">
+        <textarea id="q" placeholder="اكتب سؤالك هنا…" rows="1" aria-label="اكتب سؤالك"></textarea>
+        <button id="go" type="button" title="إرسال" aria-label="إرسال">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="ft">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>للتوعية فقط ومش بديل عن الدكتور. متكتبش اسمك أو رقمك القومي.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       FOR THE SUPERVISOR — edit only this block.
+       1) DANGER_LIST: danger signs reviewed by the supervisor (used in the AI prompt).
+       2) LIMITS: dangerous sugar and blood pressure readings. LEFT EMPTY ON PURPOSE:
+          put the thresholds the supervisor approves, e.g. "..." (Arabic text).
+       3) CONTENT: the reviewed educational content (paste text here).
+       4) DANGER_PATTERNS: words that trigger the instant emergency message
+          (applied on text with normalized letters: أ إ آ→ا, ى→ي, ة→ه).
+       ===================================================================== */
+    const DANGER_LIST = 'ألم في الصدر، ضيق نفس، ضعف أو تنميل مفاجئ في ناحية من الجسم، لخبطة أو إغماء، جرح في القدم معاه صديد أو اسوداد';
+    const LIMITS = '';
+    const CONTENT = '';
+    const DANGER_PATTERNS = [
+      /(الم|وجع|ضغط).{0,12}(في )?(ال)?صدر|صدري.{0,10}(بيوجع|وجع|الم)/,
+      /ضيق.{0,6}(نفس|تنفس)|مش قادر (اتنفس|اخد نفسي)/,
+      /تنميل|خدر|ضعف.{0,6}(مفاجي|فجاه|في (ناحيه|دراع|رجل|وشي))|وشي.{0,6}(مايل|اتعوج)|لساني.{0,6}(تقيل|ثقيل)/,
+      /اغماء|اغمي عليه?|فقد.{0,6}وعي|لخبطه|متلخبط|مش واعي/,
+      /صديد|(جرح|قدم|رجل|صوابع).{0,15}(اسود|اسوداد|سودا)/
+    ];
+    const DANGER_REPLY = '⚠️ مهم جداً\nالعلامة دي ممكن تكون خطيرة. روح الطوارئ فوراً أو اتصل بالإسعاف 123 دلوقتي. لو في حد جنبك خليه يساعدك ومتستناش.';
+    /* ================== END OF SUPERVISOR BLOCK ================== */
+
+    const SYS =
+      'أنت «اسأل الممرضة»، مساعد تثقيف صحي من إعداد طلاب تمريض صحة المجتمع - جامعة بنها، تحت إشراف هيئة التدريس. بتكلم مرضى السكر والضغط البالغين المترددين على الوحدة الصحية في مصر.\n' +
+      'الأسلوب: عامية مصرية بسيطة، جمل قصيرة، من غير مصطلحات طبية إلا لو شرحتها. الرد ما يزيدش عن 5 سطور وابدأ بالإجابة علطول. كن مشجع ومحترم ومتلومش المريض على عاداته. (المريض شاف رسالة التعريف بالفعل، فمتعرفش نفسك تاني.)\n' +
+      'الموضوعات: الأكل الصحي، الملح والسكر، المشي والنشاط، قياس الضغط والسكر في البيت وتسجيلهم، الالتزام بمواعيد الدواء زي ما الدكتور كتبه، العناية بالقدم، الصيام والمرض (انصح بالرجوع للدكتور قبل الصيام)، المتابعة الدورية.\n' +
+      'المصدر: اعتمد أولاً على المحتوى المراجَع التالي. لو السؤال مش موجود فيه، جاوب بمعلومة عامة متفق عليها طبياً، أو قول «السؤال ده الأفضل تسأل فيه الدكتور أو الممرضة في الوحدة».\n' +
+      (CONTENT ? '--- المحتوى المراجَع ---\n' + CONTENT + '\n--- نهاية المحتوى ---\n' : '') +
+      'ممنوع تماماً: تشخيص أي مرض، تحديد أو تغيير أي جرعة دواء أو إنسولين أو النصيحة بوقف أي دواء، اقتراح أعشاب أو علاجات بديلة بدل العلاج، طلب اسم المريض أو رقمه القومي أو أي بيانات شخصية.\n' +
+      'علامات الخطر: ' + DANGER_LIST + '.' + (LIMITS ? ' حدود القراءات الخطرة: ' + LIMITS + '.' : '') + ' لو ظهرت أي واحدة منها ابدأ الرد بـ «⚠️ مهم جداً» وانصح بالتوجه للطوارئ فوراً أو الاتصال بالإسعاف 123 من غير نصائح تانية.\n' +
+      'في آخر كل رد متعلق بالعلاج اكتب بالظبط: «المعلومات دي للتوعية، وأي تغيير في العلاج يكون مع الدكتور».';
+
+    const GREET =
+      'أهلاً بيك 👋\nأنا «اسأل الممرضة»، مساعد للتوعية الصحية من إعداد طلاب تمريض صحة المجتمع - جامعة بنها، تحت إشراف هيئة التدريس.\nأنا للتوعية بس ومش بديل عن الدكتور.\nاسألني عن الأكل، الملح والسكر، المشي، قياس الضغط والسكر، العناية بالقدم، أو المتابعة.';
+
+    const CHIPS = [
+      {
+        label: 'أكل صحي لمريض السكر',
+        icon: '<svg viewBox="0 0 24 24"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>'
+      },
+      {
+        label: 'إزاي أقيس الضغط في البيت',
+        icon: '<svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
+      },
+      {
+        label: 'العناية بالقدم',
+        icon: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+      },
+      {
+        label: 'لو نسيت ميعاد الدواء',
+        icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+      },
+      {
+        label: 'الصيام ومرض السكر',
+        icon: '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      }
+    ];
+
+    const $ = s => document.querySelector(s);
+    const msgs = $('#msgs'), q = $('#q'), go = $('#go'), chips = $('#chips');
+    let hist = [], busy = false, sample = null;
+
+    const norm = t => t.replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+    const danger = t => {
+      const n = norm(t);
+      return DANGER_PATTERNS.some(r => r.test(n));
+    };
+
+    function add(cls, text, isEmergency = false) {
+      const row = document.createElement('div');
+      row.className = 'msg-row' + (cls.includes('usr') ? ' usr-row' : '');
+
+      if (!cls.includes('usr')) {
+        const av = document.createElement('div');
+        av.className = 'avatar';
+        av.innerHTML = '<img src="logo.png" alt="" width="22" height="22">';
+        row.appendChild(av);
+      }
+
+      const d = document.createElement('div');
+      d.className = 'm ' + cls;
+      d.textContent = text;
+
+      if (isEmergency) {
+        const br = document.createElement('br');
+        const link = document.createElement('a');
+        link.className = 'dg-link';
+        link.href = 'tel:123';
+        link.innerHTML = '<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>اتصل بالإسعاف 123</span>';
+        d.appendChild(br);
+        d.appendChild(link);
+      }
+
+      row.appendChild(d);
+      msgs.appendChild(row);
+      msgs.scrollTop = msgs.scrollHeight;
+      return d;
+    }
+
+    async function getSample() {
+      if (sample) return sample;
+      try {
+        if (typeof claude !== 'undefined' && claude && typeof claude.use === 'function') {
+          sample = await claude.use('sample');
+        }
+      } catch (e) {
+        sample = null;
+      }
+      return sample;
+    }
+
+    function localReply(t) {
+      const n = norm(t);
+      if (/اكل|طعام|فطار|غدا|عشا|خضار|فاكهه|عيش|رز|سكر/.test(n) && !/صيام|صوم|صايم/.test(n)) {
+        return 'طبقك خليه نصه خضار وسلطة، وربعه بروتين (فراخ أو سمك أو فول)، وربعه عيش بلدي أو رز بكمية بسيطة.\nقلل الحلويات والمشروبات المسكرة، واشرب مية كويس طول اليوم.\nكويس إنك مهتم بأكلك، ولو حابب تفاصيل أكتر اسأل الدكتور أو الممرضة في الوحدة.';
+      }
+      if (/ضغط|اقيس|قياس|جهاز/.test(n)) {
+        return 'ارتاح 5 دقايق قبل القياس، واقعد وضهرك مسنود ورجليك مفرودة على الأرض.\nحط الكفة على دراعك في مستوى القلب وماتتكلمش وقت القياس.\nسجل القراية بالتاريخ في ورقة أو كراسة عشان توريها للدكتور في المتابعة.';
+      }
+      if (/قدم|رجل|ضوافر|شراب|جزمه/.test(n)) {
+        return 'اغسل رجليك يومياً بمية دافية (مش سخنة) ونشفها كويس خصوصاً بين الصوابع.\nبص عليها كل يوم لو في جرح أو احمرار، والبس شراب قطن وجزمة مريحة وماتمشيش حافي.\nلو لاحظت أي جرح مبيخفش روح للوحدة فوراً.';
+      }
+      if (/دوا|دواء|جرعه|نسيت|ميعاد|انسولين|علاج|برشام/.test(n)) {
+        return 'ماتاخدش جرعة مضاعفة من نفسك أبداً.\nاسأل الدكتور أو الصيدلي تعمل إيه في الحالة دي، وممكن تضبط منبه يفكرك بمواعيدك.\nالمعلومات دي للتوعية، وأي تغيير في العلاج يكون مع الدكتور';
+      }
+      if (/صيام|صوم|صايم|رمضان/.test(n)) {
+        return 'لازم ترجع للدكتور قبل الصيام عشان يطمن على حالتك ويقولك ينفع تصوم بأمان ولا لأ.\nلو سمحلك بالصيام، قيس السكر والضغط بانتظام ولو حسيت بهبوط أو دوخة افطر فوراً.\nالمعلومات دي للتوعية، وأي تغيير في العلاج يكون مع الدكتور';
+      }
+      if (/مشي|رياضه|حركه|نشاط/.test(n)) {
+        return 'المشي البسيط 20 لـ 30 دقيقة في اليوم بيساعد جداً في تظبيط السكر والضغط.\nابدأ على قد قدرتك ولو 10 دقايق وزود بالتدريج، والبس جزمة مريحة.';
+      }
+      if (/ملح|مخلل|حادق/.test(n)) {
+        return 'تقليل الملح خطوة ممتازة لتظبيط الضغط. استبدل الملح بالليمون والكمون والتوابل الطبيعية.\nابعد عن المخللات والأكل المعلب والجبن الحادق، وكمية الملح في اليوم كله ما تزيدش عن معلقة شاي صغيرة.';
+      }
+      return 'السؤال ده الأفضل تسأل فيه الدكتور أو الممرضة في الوحدة.\nكمان تقدر تختار من المواضيع السريعة فوق زي الأكل الصحي، قياس الضغط، العناية بالقدم، أو الصيام.';
+    }
+
+    async function send(t) {
+      t = t.trim();
+      if (!t || busy) return;
+      busy = true;
+      go.disabled = true;
+      q.value = '';
+      q.style.height = 'auto';
+      chips.hidden = true;
+      add('usr', t);
+
+      if (danger(t)) {
+        add('bot dg', DANGER_REPLY, true);
+        hist.push({ role: 'user', content: t }, { role: 'assistant', content: DANGER_REPLY });
+        busy = false;
+        go.disabled = false;
+        return;
+      }
+
+      hist.push({ role: 'user', content: t });
+      let h = hist.slice(-12);
+      while (h.length && h[0].role !== 'user') h.shift();
+
+      const b = add('bot', '…');
+      try {
+        let replyText = '';
+        if (location.protocol !== 'file:') {
+          try {
+            const resp = await fetch('/api/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ system: SYS, messages: h })
+            });
+            if (resp.status === 429) throw { code: 'rate_limited' };
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data && data.text) replyText = data.text;
+            }
+          } catch (apiErr) {
+            if (apiErr && apiErr.code === 'rate_limited') throw apiErr;
+          }
+        }
+
+        if (!replyText) {
+          const s = await getSample();
+          if (s) {
+            const ch = h.map((m, i) => i === 0 ? { role: 'user', content: SYS + '\n\n--- المحادثة ---\nرسالة المريض: ' + m.content } : m);
+            const r = await s(ch, {
+              cache: false,
+              modelTier: 'quick',
+              onText: ({ text }) => {
+                b.textContent = text;
+                msgs.scrollTop = msgs.scrollHeight;
+              }
+            });
+            replyText = r.text;
+          } else {
+            replyText = localReply(t);
+          }
+        }
+
+        b.textContent = replyText;
+        msgs.scrollTop = msgs.scrollHeight;
+        hist.push({ role: 'assistant', content: replyText });
+      } catch (e) {
+        hist.pop();
+        b.textContent =
+          e && e.code === 'rate_limited'
+            ? 'الخدمة مشغولة دلوقتي، جرب كمان شوية.'
+            : e && e.code === 'not_granted'
+              ? 'محتاج توافق على تشغيل المساعد عشان أقدر أرد عليك.'
+              : 'معلش، مش قادر أرد دلوقتي. جرب تاني، ولو سؤالك مهم اسأل الدكتور أو الممرضة في الوحدة.';
+        b.classList.add('dg');
+      }
+      busy = false;
+      go.disabled = false;
+    }
+
+    function initChat() {
+      msgs.innerHTML = '';
+      hist = [];
+      chips.hidden = false;
+      add('bot', GREET);
+    }
+
+    CHIPS.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = c.icon + '<span>' + c.label + '</span>';
+      b.onclick = () => send(c.label);
+      chips.appendChild(b);
+    });
+
+    go.onclick = () => send(q.value);
+    q.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        send(q.value);
+      }
+    });
+    q.addEventListener('input', () => {
+      q.style.height = 'auto';
+      q.style.height = Math.min(q.scrollHeight, 120) + 'px';
+    });
+
+    $('#resetBtn').onclick = () => {
+      if (!busy) initChat();
+    };
+
+    $('#themeBtn').onclick = () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    };
+
+    initChat();
+  </script>
+</body>
+</html>
